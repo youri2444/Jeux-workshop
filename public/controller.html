@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Manette – Tours en duel</title>
+  <link rel="stylesheet" href="controller.css">
+</head>
+<body>
+    <div id="onboard-screen" class="onboard-screen">
+    <div id="onboard-frame" class="onboard-frame onboard-frame-portrait">
+      <img id="onboard-image" class="onboard-image" src="/assets/images/onboard/1.png" alt="Onboarding">
+
+      <button
+        id="onboard-start-btn"
+        class="onboard-hit onboard-hit-start onboard-btn"
+        aria-label="Lancer la partie"
+        type="button"
+      >Lancer la partie</button>
+
+      <button
+        id="onboard-next-btn"
+        class="onboard-hit onboard-hit-next onboard-btn"
+        aria-label="Suivant"
+        type="button"
+        hidden
+      >Suivant</button>
+    </div>
+
+    <div id="onboard-rotate-overlay" class="onboard-rotate-overlay" hidden>
+      Tourne ton téléphone à l’horizontale
+    </div>
+  </div>
+
+
+  <div id="login-screen" class="join-onboard-screen" style="display:none;">
+    <div class="join-onboard-frame">
+      <img src="/assets/images/onboard/5.png" alt="Choisir son équipe" class="join-onboard-image">
+
+      <input
+        type="text"
+        id="pseudo-input"
+        class="join-pseudo-input"
+        placeholder="Pseudo"
+        maxlength="20"
+        autocomplete="off"
+      >
+
+      <div class="join-team-row">
+        <button type="button" class="tower-pick-btn tower-active join-team-btn" data-tower-pick="1">Équipe A</button>
+        <button type="button" class="tower-pick-btn join-team-btn" data-tower-pick="2">Équipe B</button>
+      </div>
+
+      <button class="stone-btn join-next-btn" id="spawn-btn">Suivant</button>
+    </div>
+  </div>
+
+  <div id="control-screen" class="shell controller-shell" style="display:none;">
+    <div id="rotate-overlay" class="rotate-overlay frost">
+      <div class="rotate-overlay-text">Tournez votre téléphone à l’horizontale</div>
+    </div>
+
+    <div class="controller-stage">
+      <div class="controller-layout">
+        <section class="preview-stage">
+          <div id="team-display" class="team-badge-controller team-badge-controller-a">Équipe A</div>
+          <div class="preview-shell">
+            <div class="progress-track" aria-hidden="true">
+              <div id="phase-progress-fill" class="progress-fill"></div>
+            </div>
+            <canvas id="shape-preview" width="960" height="540" aria-label="Aperçu du bloc"></canvas>
+          </div>
+        </section>
+
+        <aside class="controls-panel" aria-label="Contrôles">
+          <button class="control-btn validate-control" id="validate-btn" aria-label="Valider" type="button">
+            <span>Valider</span>
+          </button>
+
+          <button class="control-btn icon-control rotate-control" id="rotate-btn" aria-label="Tourner" type="button">
+            <span class="icon-glyph">↻</span>
+          </button>
+
+          <div class="arrow-row">
+            <button class="control-btn icon-control arrow-control" id="left-btn" aria-label="Gauche" type="button">
+              <span class="icon-glyph">←</span>
+            </button>
+            <button class="control-btn icon-control arrow-control" id="right-btn" aria-label="Droite" type="button">
+              <span class="icon-glyph">→</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script src="controller.js"></script>
+</body>
+</html>

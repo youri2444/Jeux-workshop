@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tour coopérative</title>
+  <link rel="stylesheet" href="game.css">
+</head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<div id="qr-controller-box" class="qr-controller-box">
+  <div id="qr-controller-code" class="qr-controller-code"></div>
+</div>
+<body>
+  <video id="bg-video" class="bg-video" autoplay muted loop playsinline>
+    <source src="/assets/videos/video fond jeu.mp4" type="video/mp4">
+  </video>
+
+  <div class="bg-overlay"></div>
+
+  <canvas id="game-canvas"></canvas>
+
+  <header class="game-hud">
+    <div class="hud-side hud-left">
+      <div class="team-badge team-badge-left">Équipe A</div>
+      <div id="height-1" class="team-height">0 mètres</div>
+      <div class="team-panel">
+        <div id="members-1" class="team-members"></div>
+        <div id="feedback-1" class="team-feedback"></div>
+      </div>
+      <div id="inputs-1" class="hidden-inputs" hidden></div>
+    </div>
+
+    <div class="timer-wrap">
+      <div class="timer-circle" aria-label="Temps restant">
+        <div id="timer-water" class="timer-water">
+          <div class="timer-wave timer-wave-back"></div>
+          <div class="timer-wave timer-wave-front"></div>
+        </div>
+        <div id="timer" class="timer-value">05:00</div>
+      </div>
+    </div>
+
+    <div class="hud-side hud-right">
+      <div class="team-badge team-badge-right">Équipe B</div>
+      <div id="height-2" class="team-height team-height-right">0 mètres</div>
+      <div class="team-panel team-panel-right">
+        <div id="members-2" class="team-members team-members-right"></div>
+        <div id="feedback-2" class="team-feedback team-feedback-right"></div>
+      </div>
+      <div id="inputs-2" class="hidden-inputs" hidden></div>
+    </div>
+  </header>
+
+  <div id="connection-status" class="status disconnected hud-status">Déconnecté</div>
+
+  <div id="end-overlay" hidden>
+    <div class="winner-wrap">
+      <div class="winner-backdrop"></div>
+      <div id="winner-card" class="winner-card winner-single">
+        <img id="winner-image-a" class="winner-image" src="/assets/images/winner/a.png" alt="Équipe A gagne">
+        <img id="winner-image-b" class="winner-image" src="/assets/images/winner/b.png" alt="Équipe B gagne">
+        <div id="winner-score" class="winner-score">0 m</div>
+      </div>
+      <div id="end-height" class="end-height sr-only">Équipe A : 0 m · Équipe B : 0 m</div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

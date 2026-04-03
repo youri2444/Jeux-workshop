@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Manette – Tours en duel</title>
+  <link rel="stylesheet" href="controller.css">
+</head>
+<body>
+  <div id="login-screen" class="shell shell-login" style="display:none;">
+    <div class="login-card frost">
+      <h1>Manette</h1>
+      <input type="text" id="pseudo-input" placeholder="Nom d'équipe" maxlength="20" autocomplete="off">
+      <div class="tower-pick-wrap">
+        <div class="tower-pick-label">Choisir son équipe</div>
+        <div class="tower-pick-row">
+          <button type="button" class="tower-pick-btn tower-active" data-tower-pick="1">Équipe 1</button>
+          <button type="button" class="tower-pick-btn" data-tower-pick="2">Équipe 2</button>
+        </div>
+      </div>
+      <button class="stone-btn validate-btn" id="spawn-btn">Entrer</button>
+      <div class="status-pill status-disconnected" id="status-login">Connexion…</div>
+    </div>
+  </div>
+
+  <div id="control-screen" class="shell controller-shell" style="display:block;">
+    <div id="rotate-overlay" class="rotate-overlay frost">
+      <div class="rotate-overlay-text">Tournez votre téléphone à l’horizontale</div>
+    </div>
+
+    <div class="controller-stage">
+      <div class="controller-layout">
+        <section class="preview-column">
+          <div id="team-display" class="team-display">Équipe 1</div>
+          <div class="preview-shell frost">
+            <div class="progress-track" aria-hidden="true">
+              <div id="phase-progress-fill" class="progress-fill"></div>
+            </div>
+            <canvas id="shape-preview" width="960" height="540" aria-label="Aperçu du bloc"></canvas>
+          </div>
+        </section>
+
+        <aside class="controls-panel" aria-label="Contrôles">
+          <button class="asset-btn asset-validate" id="validate-btn" aria-label="Valider">
+            <img src="/assets/images/controller/buttons/validate.png" alt="Valider">
+          </button>
+
+          <button class="asset-btn asset-rotate" id="rotate-btn" aria-label="Tourner">
+            <img src="/assets/images/controller/buttons/rotate.png" alt="Tourner">
+          </button>
+
+          <div class="arrow-row">
+            <button class="asset-btn asset-arrow asset-left" id="left-btn" aria-label="Gauche">
+              <img src="/assets/images/controller/buttons/leftarrow.png" alt="Gauche">
+            </button>
+            <button class="asset-btn asset-arrow asset-right" id="right-btn" aria-label="Droite">
+              <img src="/assets/images/controller/buttons/rightarrow.png" alt="Droite">
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  
+</body>
+</html>
